@@ -1,5 +1,17 @@
 /* From Uiverse.io by D3OXY */ 
 /* DEOXY Was Here */
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: Arial, sans-serif;
+}
+
 .form {
   --background: #d3d3d3;
   --input-focus: #2d8cf0;
@@ -7,33 +19,37 @@
   --font-color-sub: #666;
   --bg-color: #fff;
   --main-color: #323232;
-  padding: 20px;
+  padding: 30px;
   background: var(--background);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   gap: 20px;
-  border-radius: 5px;
+  border-radius: 10px;
   border: 2px solid var(--main-color);
   box-shadow: 4px 4px var(--main-color);
+  width: 350px;
+  max-width: 90vw;
 }
 
 .form > p {
-  font-family: var(--font-DelaGothicOne);
+  font-family: 'Arial', sans-serif;
   color: var(--font-color);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 24px;
   margin-bottom: 15px;
   display: flex;
   flex-direction: column;
+  text-align: center;
 }
 
 .form > p > span {
-  font-family: var(--font-SpaceMono);
+  font-family: 'Arial', sans-serif;
   color: var(--font-color-sub);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 16px;
+  margin-top: 5px;
 }
 
 .separator {
@@ -53,7 +69,7 @@
 
 .separator > span {
   color: var(--font-color);
-  font-family: var(--font-SpaceMono);
+  font-family: 'Arial', sans-serif;
   font-weight: 600;
 }
 
@@ -61,12 +77,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-    /* margin: 50px auto 0 auto; */
-  padding: auto 15px 15px auto;
-  width: 250px;
-  height: 40px;
-  border-radius: 5px;
+  gap: 8px;
+  padding: 12px 20px;
+  width: 280px;
+  height: 45px;
+  border-radius: 8px;
   border: 2px solid var(--main-color);
   background-color: var(--bg-color);
   box-shadow: 4px 4px var(--main-color);
@@ -103,20 +118,53 @@
 }
 
 .form > input {
-  width: 250px;
-  height: 40px;
-  border-radius: 5px;
+  width: 280px;
+  height: 45px;
+  border-radius: 8px;
   border: 2px solid var(--main-color);
   background-color: var(--bg-color);
   box-shadow: 4px 4px var(--main-color);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--font-color);
-  padding: 5px 10px;
+  padding: 12px 15px;
   outline: none;
+  box-sizing: border-box;
 }
 
 .icon {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+/* Додаткові стилі для логіну */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid #323232;
+}
+
+.form-footer p {
+  color: #666;
+  font-size: 14px;
+}
+
+.link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: #764ba2;
+  text-decoration: underline;
 } 

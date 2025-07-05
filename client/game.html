@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Start - Pixel Clicker</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <div class="header-left">
+        <h1>🎮 Pixel Clicker</h1>
+        <button class="back-btn" onclick="goBack()">← Назад</button>
+      </div>
+      <div class="header-right">
+        <div class="token-balance">
+          <span class="token-icon">🪙</span>
+          <span id="tokenBalance">0</span>
+          <span class="token-symbol">PXC</span>
+        </div>
+        <button class="connect-wallet-btn" id="connectWalletBtn" onclick="connectWalletManually()">
+          🦊 Підключити гаманець
+        </button>
+        <div class="wallet-status" id="walletStatus">
+          <span class="status-icon">🔴</span>
+          <span>Не підключено</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <div class="game-area">
+        <div class="clicker-section">
+          <div class="pixel-button" id="pixelButton">
+            <div class="pixel-inner">
+              <span class="pixel-text">CLICK</span>
+              <span class="pixel-subtext">+10 PXC</span>
+            </div>
+          </div>
+          <div class="click-info">
+            <p>Клікай для заробітку токенів!</p>
+            <p class="cooldown-info" id="cooldownInfo">Готово до кліку</p>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h3>📊 Статистика гри</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number" id="totalClicks">0</span>
+              <span class="stat-label">Всього кліків</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="tokensEarned">0</span>
+              <span class="stat-label">Зароблено токенів</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="clickRate">0</span>
+              <span class="stat-label">Кліків/хв</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="upgrades-section">
+          <h3>🛠️ Покращення</h3>
+          <div class="upgrades-grid">
+            <div class="upgrade-item" id="autoClicker">
+              <div class="upgrade-info">
+                <h4>🤖 Автоклікер</h4>
+                <p>Автоматично клікає кожні 5 секунд</p>
+                <p class="upgrade-cost">Вартість: <span id="autoClickerCost">100</span> PXC</p>
+              </div>
+              <button class="upgrade-btn" onclick="buyUpgrade('autoClicker')" id="autoClickerBtn">
+                Купити
+              </button>
+            </div>
+            
+            <div class="upgrade-item" id="clickMultiplier">
+              <div class="upgrade-info">
+                <h4>⚡ Множник кліків</h4>
+                <p>Збільшує нагороду за клік</p>
+                <p class="upgrade-cost">Вартість: <span id="clickMultiplierCost">200</span> PXC</p>
+              </div>
+              <button class="upgrade-btn" onclick="buyUpgrade('clickMultiplier')" id="clickMultiplierBtn">
+                Купити
+              </button>
+            </div>
+            
+            <div class="upgrade-item" id="cooldownReducer">
+              <div class="upgrade-info">
+                <h4>⏱️ Зменшення кулдауну</h4>
+                <p>Зменшує час очікування між кліками</p>
+                <p class="upgrade-cost">Вартість: <span id="cooldownReducerCost">150</span> PXC</p>
+              </div>
+              <button class="upgrade-btn" onclick="buyUpgrade('cooldownReducer')" id="cooldownReducerBtn">
+                Купити
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="leaderboard-section">
+          <h3>🏆 Таблиця лідерів</h3>
+          <div class="leaderboard" id="leaderboard">
+            <div class="loading">Завантаження...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="notification-area" id="notificationArea"></div>
+  </div>
+
+  <script src="https://unpkg.com/ethers@6.14.0/dist/ethers.umd.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html> 

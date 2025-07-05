@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Start - Профіль</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Pixel Start</h1>
+      <button class="logout-btn" onclick="logout()">Вийти</button>
+    </header>
+
+    <main class="main">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar">
+            <span id="userInitials">U</span>
+          </div>
+          <div class="user-info">
+            <h2 id="userEmail">user@example.com</h2>
+            <p class="user-id">ID: <span id="userId">12345</span></p>
+            <p class="join-date">Приєднався: <span id="joinDate">01.01.2024</span></p>
+          </div>
+        </div>
+
+        <div class="wallet-section">
+          <h3>🔗 Підключені гаманці</h3>
+          
+          <div class="wallet-item" id="metamask-wallet">
+            <div class="wallet-info">
+              <div class="wallet-icon">🦊</div>
+              <div class="wallet-details">
+                <h4>MetaMask</h4>
+                <p class="wallet-address" id="metamask-address">Не підключено</p>
+              </div>
+            </div>
+            <button class="connect-btn" onclick="connectMetaMask()" id="metamask-btn">
+              Підключити
+            </button>
+          </div>
+
+          <div class="wallet-item" id="walletconnect-wallet">
+            <div class="wallet-info">
+              <div class="wallet-icon">🔗</div>
+              <div class="wallet-details">
+                <h4>WalletConnect</h4>
+                <p class="wallet-address" id="walletconnect-address">Не підключено</p>
+              </div>
+            </div>
+            <button class="connect-btn" onclick="connectWalletConnect()" id="walletconnect-btn">
+              Підключити
+            </button>
+          </div>
+
+          <div class="wallet-item" id="trust-wallet">
+            <div class="wallet-info">
+              <div class="wallet-icon">🛡️</div>
+              <div class="wallet-details">
+                <h4>Trust Wallet</h4>
+                <p class="wallet-address" id="trust-address">Не підключено</p>
+              </div>
+            </div>
+            <button class="connect-btn" onclick="connectTrustWallet()" id="trust-btn">
+              Підключити
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h3>📊 Статистика</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-number" id="totalWallets">0</span>
+              <span class="stat-label">Підключених гаманців</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="totalBalance">0</span>
+              <span class="stat-label">Загальний баланс (ETH)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="pxc-balance">0</span>
+              <span class="stat-label">PixelCoin (PXC)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="lastActivity">-</span>
+              <span class="stat-label">Остання активність</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-section">
+          <h3>⚙️ Дії</h3>
+          <div class="network-add-section" style="margin-bottom: 16px;">
+            <select id="networkSelect" class="network-select">
+              <option value="hardhat">Hardhat Localhost</option>
+              <option value="sepolia">Sepolia Testnet</option>
+              <option value="goerli">Goerli Testnet</option>
+              <option value="polygon">Polygon Mainnet</option>
+              <option value="bsc">BSC Mainnet</option>
+            </select>
+            <button class="action-btn" onclick="addSelectedNetwork()">➕ Додати вибрану мережу</button>
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn" onclick="refreshWallets()">
+              🔄 Оновити гаманці
+            </button>
+            <button class="action-btn" onclick="exportData()">
+              📤 Експорт даних
+            </button>
+            <button class="action-btn" onclick="addHardhatNetwork()">
+              ➕ Додати мережу Hardhat
+            </button>
+            <button class="action-btn" onclick="importPixelCoin()">
+              🪙 Імпортувати PixelCoin
+            </button>
+            <button class="action-btn game-btn" onclick="startGame()">
+              🎮 Pixel Clicker
+            </button>
+            <button class="action-btn danger" onclick="disconnectAll()">
+              🚫 Відключити всі
+            </button>
+          </div>
+          <div class="burn-section" style="margin-top: 20px;">
+            <h4>🔥 Спалити токени</h4>
+            <input type="number" id="burnAmount" min="1" placeholder="Кількість PXC" style="width: 120px; margin-right: 8px;">
+            <button class="action-btn danger" onclick="burnTokens()">Спалити</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html> 

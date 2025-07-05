@@ -1,0 +1,32 @@
+[
+  {
+    "email": "ffejfhejfe3@gmail.com",
+    "password": "gerbera410483",
+    "createdAt": "2025-07-05T21:25:06.529Z",
+    "id": "1751750706529",
+    "gameData": {
+      "totalClicks": 225,
+      "tokensEarned": 1e+24,
+      "clickRate": 217,
+      "lastClickTime": 1751756109540,
+      "autoClickerLevel": 60,
+      "clickMultiplierLevel": 28,
+      "cooldownReducerLevel": 27
+    }
+  },
+  {
+    "email": "ffejfhejfe31@gmail.com",
+    "password": "пукиукф414083",
+    "createdAt": "2025-07-05T22:55:26.633Z",
+    "id": "1751756126633",
+    "gameData": {
+      "totalClicks": 243,
+      "tokensEarned": 1e+24,
+      "clickRate": 236,
+      "lastClickTime": 1751756229855,
+      "autoClickerLevel": 60,
+      "clickMultiplierLevel": 28,
+      "cooldownReducerLevel": 27
+    }
+  }
+]
